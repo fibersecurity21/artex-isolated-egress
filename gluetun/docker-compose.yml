@@ -1,0 +1,25 @@
+services:
+  gluetun:
+    image: qmcgaw/gluetun:latest
+    container_name: artex-vpn-gateway
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Jakarta
+      - HTTPPROXY=on
+      - HTTPPROXY_LISTENING_ADDRESS=:8888
+      - FIREWALL_OUTBOUND_SUBNETS=<SUBNET_ARTEX>
+      - BLOCK_MALICIOUS=off
+    ports:
+      - "127.0.0.1:8888:8888/tcp"
+    networks:
+      - artex_default
+    restart: unless-stopped
+
+networks:
+  artex_default:
+    external: true
